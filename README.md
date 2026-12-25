@@ -15,6 +15,7 @@ mlkem/            FIPS 203 reference model (params, hashes, conv, ntt, sample, k
   selftest.py     20 checks, including the NIST ACVP KATs for ML-KEM-512 and ML-KEM-768
   export.py       golden JSON -> .hex files for $readmemh
   demo.py         flag-based ML-KEM + AES-256-GCM demo
+requirements.txt  third-party packages for the demo and extras
 verilog/          planned RTL and testbench
 ```
 
@@ -22,10 +23,23 @@ See [`mlkem/README.md`](mlkem/README.md) for the algorithm map, diagrams, and
 commands. [`mlkem/vectors/README.md`](mlkem/vectors/README.md) covers the
 vector format and `.hex` layouts.
 
+## Setup
+
+Python 3.10 or newer. The model uses only the standard library. `demo.py`
+needs `cryptography`; the extras branch also uses `numpy` and `matplotlib`.
+
+```bash
+uv venv .venv                 # fresh clone only
+source .venv/bin/activate     # deactivate to leave
+uv pip install -r requirements.txt
+```
+
+With plain pip: `python3 -m venv .venv`, activate it, then
+`pip install -r requirements.txt`. `.venv/` is gitignored.
+
 ## Quick start
 
-Run from the repository root. Python 3.10 or newer. The model uses only the
-standard library; the demo also needs `cryptography` for AES-256-GCM.
+Run from the repository root with the venv active.
 
 ```bash
 python3 -m mlkem.selftest                                              # 20/20 checks

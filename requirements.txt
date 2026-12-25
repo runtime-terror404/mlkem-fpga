@@ -1,0 +1,8 @@
+# mlkem model, selftest, vectors, and export use the standard library only
+
+# demo (AES-256-GCM)
+cryptography>=51
+
+# extras branch (toy_lwe, lattice)
+numpy>=2.5
+matplotlib>=3.11

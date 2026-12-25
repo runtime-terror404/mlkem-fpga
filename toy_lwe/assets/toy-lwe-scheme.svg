@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="960" height="720" viewBox="0 0 960 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="toy-lwe-scheme-title toy-lwe-scheme-desc" id="toy-lwe-scheme-root">
+  <title id="toy-lwe-scheme-title">Toy LWE scheme and attacks</title>
+  <desc id="toy-lwe-scheme-desc">The q=17 toy LWE scheme, the shared-y and per-bit-R attacks, and the growth of brute-force work with dimension k.</desc>
+  <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #toy-lwe-scheme-root { --color-paper: #f5f5f5; --color-ink: #2d3142; --color-muted: #4f5d75;
+      --color-accent: #bf4520; --font-sans: 'Geist', system-ui, sans-serif; --font-serif: 'Instrument Serif', 'Noto Serif', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace; }
+      #toy-lwe-scheme-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #toy-lwe-scheme-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#toy-lwe-scheme-root .diagram-container { overflow-x: visible; }
+}</style>
+    <marker id="toy-lwe-scheme-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+    <marker id="toy-lwe-scheme-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+    <marker id="toy-lwe-scheme-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+    <filter id="toy-lwe-scheme-sketchy" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.5"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="#f5f5f5"/>
+  <text x="40" y="56" fill="#2d3142" font-size="28" font-family="'Instrument Serif', 'Noto Serif', serif" letter-spacing="-0.01em">Toy LWE scheme and attacks</text>
+  <g><line x1="40" y1="232" x2="920" y2="232" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.12"/><line x1="110" y1="624" x2="900" y2="624" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/><line x1="110" y1="589.789" x2="900" y2="589.789" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/><line x1="110" y1="555.579" x2="900" y2="555.579" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/><line x1="110" y1="521.368" x2="900" y2="521.368" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/><line x1="110" y1="494" x2="110" y2="624" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/><line x1="110" y1="624" x2="900" y2="624" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/><line x1="120" y1="624" x2="120" y2="628" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/><line x1="340" y1="624" x2="340" y2="628" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/><line x1="615" y1="624" x2="615" y2="628" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/><line x1="890" y1="624" x2="890" y2="628" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/><line x1="120" y1="532.868" x2="890" y2="532.868" stroke="#bf4520" stroke-width="1.2" stroke-dasharray="5,4"/><polyline points="120.0,615.6 147.5,611.4 175.0,607.2 202.5,603.0 230.0,598.7 257.5,594.5 285.0,590.3 312.5,586.1 340.0,581.9 367.5,577.7 395.0,573.5 422.5,569.3 450.0,565.1 477.5,560.9 505.0,556.6 532.5,552.4 560.0,548.2 587.5,544.0 615.0,539.8 642.5,535.6 670.0,531.4 697.5,527.2 725.0,523.0 752.5,518.8 780.0,514.6 807.5,510.3 835.0,506.1 862.5,501.9 890.0,497.7" fill="none" stroke="#2e5aa8" stroke-width="2"/><circle cx="120.0" cy="615.6" r="2" fill="#2e5aa8"/><circle cx="147.5" cy="611.4" r="2" fill="#2e5aa8"/><circle cx="175.0" cy="607.2" r="2" fill="#2e5aa8"/><circle cx="202.5" cy="603.0" r="2" fill="#2e5aa8"/><circle cx="230.0" cy="598.7" r="2" fill="#2e5aa8"/><circle cx="257.5" cy="594.5" r="2" fill="#2e5aa8"/><circle cx="285.0" cy="590.3" r="2" fill="#2e5aa8"/><circle cx="312.5" cy="586.1" r="2" fill="#2e5aa8"/><circle cx="340.0" cy="581.9" r="2" fill="#2e5aa8"/><circle cx="367.5" cy="577.7" r="2" fill="#2e5aa8"/><circle cx="395.0" cy="573.5" r="2" fill="#2e5aa8"/><circle cx="422.5" cy="569.3" r="2" fill="#2e5aa8"/><circle cx="450.0" cy="565.1" r="2" fill="#2e5aa8"/><circle cx="477.5" cy="560.9" r="2" fill="#2e5aa8"/><circle cx="505.0" cy="556.6" r="2" fill="#2e5aa8"/><circle cx="532.5" cy="552.4" r="2" fill="#2e5aa8"/><circle cx="560.0" cy="548.2" r="2" fill="#2e5aa8"/><circle cx="587.5" cy="544.0" r="2" fill="#2e5aa8"/><circle cx="615.0" cy="539.8" r="2" fill="#2e5aa8"/><circle cx="642.5" cy="535.6" r="2" fill="#2e5aa8"/><circle cx="670.0" cy="531.4" r="2" fill="#2e5aa8"/><circle cx="697.5" cy="527.2" r="2" fill="#2e5aa8"/><circle cx="725.0" cy="523.0" r="2" fill="#2e5aa8"/><circle cx="752.5" cy="518.8" r="2" fill="#2e5aa8"/><circle cx="780.0" cy="514.6" r="2" fill="#2e5aa8"/><circle cx="807.5" cy="510.3" r="2" fill="#2e5aa8"/><circle cx="835.0" cy="506.1" r="2" fill="#2e5aa8"/><circle cx="862.5" cy="501.9" r="2" fill="#2e5aa8"/><circle cx="890.0" cy="497.7" r="2" fill="#2e5aa8"/><circle cx="670.0" cy="531.4" r="4" fill="#bf4520"/></g>
+  <g filter="url(#toy-lwe-scheme-sketchy)">
+    <rect x="40" y="96" width="240" height="104" rx="6" fill="#f5f5f5"/>
+    <rect x="40" y="96" width="240" height="104" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+    <rect x="360" y="96" width="240" height="104" rx="6" fill="#f5f5f5"/>
+    <rect x="360" y="96" width="240" height="104" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+    <rect x="680" y="96" width="240" height="104" rx="6" fill="#f5f5f5"/>
+    <rect x="680" y="96" width="240" height="104" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+    <path d="M 280,148 L 360,148" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#toy-lwe-scheme-arrow)"/>
+    <path d="M 600,148 L 680,148" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#toy-lwe-scheme-arrow)"/>
+    <rect x="302" y="128" width="36" height="12" rx="2" fill="#f5f5f5"/>
+    <rect x="622" y="128" width="36" height="12" rx="2" fill="#f5f5f5"/>
+    <rect x="40" y="286" width="420" height="148" rx="6" fill="#f5f5f5"/>
+    <rect x="40" y="286" width="420" height="148" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08" stroke-opacity="0.35"/>
+    <rect x="71" y="330" width="20" height="20" rx="3" fill="#a5d8ff" stroke="#1971c2" stroke-width="1.2"/>
+    <rect x="97" y="330" width="20" height="20" rx="3" fill="#ffd8a8" stroke="#e8590c" stroke-width="1.2"/>
+    <rect x="123" y="330" width="20" height="20" rx="3" fill="#a5d8ff" stroke="#1971c2" stroke-width="1.2"/>
+    <rect x="149" y="330" width="20" height="20" rx="3" fill="#a5d8ff" stroke="#1971c2" stroke-width="1.2"/>
+    <rect x="175" y="330" width="20" height="20" rx="3" fill="#ffd8a8" stroke="#e8590c" stroke-width="1.2"/>
+    <rect x="201" y="330" width="20" height="20" rx="3" fill="#a5d8ff" stroke="#1971c2" stroke-width="1.2"/>
+    <rect x="227" y="330" width="20" height="20" rx="3" fill="#ffd8a8" stroke="#e8590c" stroke-width="1.2"/>
+    <rect x="253" y="330" width="20" height="20" rx="3" fill="#ffd8a8" stroke="#e8590c" stroke-width="1.2"/>
+    <rect x="279" y="330" width="20" height="20" rx="3" fill="#a5d8ff" stroke="#1971c2" stroke-width="1.2"/>
+    <rect x="305" y="330" width="20" height="20" rx="3" fill="#ffd8a8" stroke="#e8590c" stroke-width="1.2"/>
+    <rect x="331" y="330" width="20" height="20" rx="3" fill="#a5d8ff" stroke="#1971c2" stroke-width="1.2"/>
+    <rect x="357" y="330" width="20" height="20" rx="3" fill="#ffd8a8" stroke="#e8590c" stroke-width="1.2"/>
+    <rect x="383" y="330" width="20" height="20" rx="3" fill="#a5d8ff" stroke="#1971c2" stroke-width="1.2"/>
+    <rect x="409" y="330" width="20" height="20" rx="3" fill="#ffd8a8" stroke="#e8590c" stroke-width="1.2"/>
+    <rect x="500" y="286" width="420" height="148" rx="6" fill="#f5f5f5"/>
+    <rect x="500" y="286" width="420" height="148" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/>
+    <rect x="531" y="330" width="20" height="20" rx="3" fill="#a5d8ff" stroke="#1971c2" stroke-width="1.2"/>
+    <rect x="557" y="330" width="20" height="20" rx="3" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1.2"/>
+    <rect x="583" y="330" width="20" height="20" rx="3" fill="#ffd8a8" stroke="#e8590c" stroke-width="1.2"/>
+    <rect x="609" y="330" width="20" height="20" rx="3" fill="#eebefa" stroke="#9c36b5" stroke-width="1.2"/>
+    <rect x="635" y="330" width="20" height="20" rx="3" fill="#99e9f2" stroke="#0c8599" stroke-width="1.2"/>
+    <rect x="661" y="330" width="20" height="20" rx="3" fill="#ffc9c9" stroke="#e03131" stroke-width="1.2"/>
+    <rect x="687" y="330" width="20" height="20" rx="3" fill="#ffec99" stroke="#b08800" stroke-width="1.2"/>
+    <rect x="713" y="330" width="20" height="20" rx="3" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1.2"/>
+    <rect x="739" y="330" width="20" height="20" rx="3" fill="#eebefa" stroke="#9c36b5" stroke-width="1.2"/>
+    <rect x="765" y="330" width="20" height="20" rx="3" fill="#ffd8a8" stroke="#e8590c" stroke-width="1.2"/>
+    <rect x="791" y="330" width="20" height="20" rx="3" fill="#99e9f2" stroke="#0c8599" stroke-width="1.2"/>
+    <rect x="817" y="330" width="20" height="20" rx="3" fill="#a5d8ff" stroke="#1971c2" stroke-width="1.2"/>
+    <rect x="843" y="330" width="20" height="20" rx="3" fill="#ffc9c9" stroke="#e03131" stroke-width="1.2"/>
+    <rect x="869" y="330" width="20" height="20" rx="3" fill="#ffec99" stroke="#b08800" stroke-width="1.2"/>
+  </g>
+  <g>
+    <text x="160" y="128" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600" text-anchor="middle">KeyGen</text>
+    <text x="160" y="152" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">t = A·s + e</text>
+    <text x="160" y="174" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">public (A, t), secret s</text>
+    <text x="480" y="128" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600" text-anchor="middle">Encrypt</text>
+    <text x="480" y="152" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">u = A^T·y + e1,  c = t^T·y</text>
+    <text x="480" y="174" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">v = c + 8·m</text>
+    <text x="800" y="128" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600" text-anchor="middle">Decrypt</text>
+    <text x="800" y="152" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">w = v - s^T·u</text>
+    <text x="800" y="174" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">round to 0 or 8</text>
+    <text x="320" y="137" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">A, t</text>
+    <text x="640" y="137" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">u, v</text>
+    <text x="40" y="264" fill="#2d3142" font-size="16" font-family="'Geist', system-ui, sans-serif" font-weight="600">Attacks</text>
+    <text x="920" y="264" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">attacker sees A, t, u, v</text>
+    <text x="56" y="314" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">Scheme 1: one shared y</text>
+    <text x="444" y="314" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">main.py</text>
+    <text x="81" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">0</text>
+    <text x="107" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <text x="133" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">0</text>
+    <text x="159" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">0</text>
+    <text x="185" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <text x="211" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">0</text>
+    <text x="237" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <text x="263" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <text x="289" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">0</text>
+    <text x="315" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <text x="341" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">0</text>
+    <text x="367" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <text x="393" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">0</text>
+    <text x="419" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+    <text x="56" y="402" fill="#4f5d75" font-size="9.5" font-family="'Geist', system-ui, sans-serif">c and c+8 only: pair attack reads the bits</text>
+    <text x="516" y="314" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">Scheme 2: per-bit R</text>
+    <text x="904" y="314" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">main_2.py</text>
+    <text x="541" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">?</text>
+    <text x="567" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">?</text>
+    <text x="593" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">?</text>
+    <text x="619" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">?</text>
+    <text x="645" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">?</text>
+    <text x="671" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">?</text>
+    <text x="697" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">?</text>
+    <text x="723" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">?</text>
+    <text x="749" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">?</text>
+    <text x="775" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">?</text>
+    <text x="801" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">?</text>
+    <text x="827" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">?</text>
+    <text x="853" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">?</text>
+    <text x="879" y="370" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">?</text>
+    <text x="516" y="402" fill="#4f5d75" font-size="9.5" font-family="'Geist', system-ui, sans-serif">per-bit masks: no pair pattern</text>
+    <text x="40" y="468" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" font-weight="600">Brute force: 17^k candidates</text>
+    <text x="300" y="468" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">(log scale)</text>
+    <text x="102" y="627" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">10^0</text>
+    <text x="102" y="592.789" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">10^10</text>
+    <text x="102" y="558.579" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">10^20</text>
+    <text x="102" y="524.368" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">10^30</text>
+    <text x="120" y="642" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2</text>
+    <text x="340" y="642" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10</text>
+    <text x="615" y="642" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">20</text>
+    <text x="890" y="642" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">30</text>
+    <text x="510" y="660" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">dimension k</text>
+    <text x="134" y="548.868" fill="#bf4520" font-size="8.5" font-family="'Geist', system-ui, sans-serif">4.4e26 checks: age of the Universe at 10^9 checks/s</text>
+    <text x="662" y="523.393" fill="#bf4520" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">k = 22</text>
+    <text x="140" y="593.211" fill="#2e5aa8" font-size="11" font-family="'Geist Mono', ui-monospace, monospace">17^k</text>
+  </g>
+</svg>

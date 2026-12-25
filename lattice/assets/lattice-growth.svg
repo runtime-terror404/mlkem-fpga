@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="960" height="600" viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lattice-growth-title lattice-growth-desc" id="lattice-growth-root">
+  <title id="lattice-growth-title">Search space vs dimension</title>
+  <desc id="lattice-growth-desc">Log chart of 11^d candidates against dimension d; the curve crosses the age-of-the-Universe line at d = 26.</desc>
+  <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #lattice-growth-root { --color-paper: #f5f5f5; --color-ink: #2d3142; --color-muted: #4f5d75;
+      --color-accent: #bf4520; --font-sans: 'Geist', system-ui, sans-serif; --font-serif: 'Instrument Serif', 'Noto Serif', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace; }
+      #lattice-growth-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #lattice-growth-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#lattice-growth-root .diagram-container { overflow-x: visible; }
+}</style>
+    <marker id="lattice-growth-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+    <marker id="lattice-growth-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+    <marker id="lattice-growth-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+    <filter id="lattice-growth-sketchy" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.5"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="#f5f5f5"/>
+  <text x="40" y="56" fill="#2d3142" font-size="28" font-family="'Instrument Serif', 'Noto Serif', serif" letter-spacing="-0.01em">Search space vs dimension</text>
+  <g><line x1="110" y1="480" x2="900" y2="480" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/><line x1="110" y1="382.941" x2="900" y2="382.941" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/><line x1="110" y1="285.882" x2="900" y2="285.882" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/><line x1="110" y1="188.824" x2="900" y2="188.824" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/><line x1="110" y1="150" x2="110" y2="480" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/><line x1="110" y1="480" x2="900" y2="480" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/><line x1="120" y1="480" x2="120" y2="485" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/><line x1="340" y1="480" x2="340" y2="485" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/><line x1="615" y1="480" x2="615" y2="485" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/><line x1="890" y1="480" x2="890" y2="485" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/><line x1="120" y1="221.45" x2="890" y2="221.45" stroke="#bf4520" stroke-width="1.2" stroke-dasharray="5,4"/><polyline points="120.0,459.8 147.5,449.7 175.0,439.6 202.5,429.5 230.0,419.4 257.5,409.2 285.0,399.1 312.5,389.0 340.0,378.9 367.5,368.8 395.0,358.7 422.5,348.6 450.0,338.5 477.5,328.4 505.0,318.3 532.5,308.2 560.0,298.1 587.5,288.0 615.0,277.8 642.5,267.7 670.0,257.6 697.5,247.5 725.0,237.4 752.5,227.3 780.0,217.2 807.5,207.1 835.0,197.0 862.5,186.9 890.0,176.8" fill="none" stroke="#2e5aa8" stroke-width="2.2"/><circle cx="120.0" cy="459.8" r="2.2" fill="#2e5aa8"/><circle cx="147.5" cy="449.7" r="2.2" fill="#2e5aa8"/><circle cx="175.0" cy="439.6" r="2.2" fill="#2e5aa8"/><circle cx="202.5" cy="429.5" r="2.2" fill="#2e5aa8"/><circle cx="230.0" cy="419.4" r="2.2" fill="#2e5aa8"/><circle cx="257.5" cy="409.2" r="2.2" fill="#2e5aa8"/><circle cx="285.0" cy="399.1" r="2.2" fill="#2e5aa8"/><circle cx="312.5" cy="389.0" r="2.2" fill="#2e5aa8"/><circle cx="340.0" cy="378.9" r="2.2" fill="#2e5aa8"/><circle cx="367.5" cy="368.8" r="2.2" fill="#2e5aa8"/><circle cx="395.0" cy="358.7" r="2.2" fill="#2e5aa8"/><circle cx="422.5" cy="348.6" r="2.2" fill="#2e5aa8"/><circle cx="450.0" cy="338.5" r="2.2" fill="#2e5aa8"/><circle cx="477.5" cy="328.4" r="2.2" fill="#2e5aa8"/><circle cx="505.0" cy="318.3" r="2.2" fill="#2e5aa8"/><circle cx="532.5" cy="308.2" r="2.2" fill="#2e5aa8"/><circle cx="560.0" cy="298.1" r="2.2" fill="#2e5aa8"/><circle cx="587.5" cy="288.0" r="2.2" fill="#2e5aa8"/><circle cx="615.0" cy="277.8" r="2.2" fill="#2e5aa8"/><circle cx="642.5" cy="267.7" r="2.2" fill="#2e5aa8"/><circle cx="670.0" cy="257.6" r="2.2" fill="#2e5aa8"/><circle cx="697.5" cy="247.5" r="2.2" fill="#2e5aa8"/><circle cx="725.0" cy="237.4" r="2.2" fill="#2e5aa8"/><circle cx="752.5" cy="227.3" r="2.2" fill="#2e5aa8"/><circle cx="780.0" cy="217.2" r="2.2" fill="#2e5aa8"/><circle cx="807.5" cy="207.1" r="2.2" fill="#2e5aa8"/><circle cx="835.0" cy="197.0" r="2.2" fill="#2e5aa8"/><circle cx="862.5" cy="186.9" r="2.2" fill="#2e5aa8"/><circle cx="890.0" cy="176.8" r="2.2" fill="#2e5aa8"/><circle cx="780.0" cy="217.2" r="4.5" fill="#bf4520"/></g>
+  <g>
+    <text x="114" y="142" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">candidates</text>
+    <text x="102" y="483" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">10^0</text>
+    <text x="102" y="385.941" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">10^10</text>
+    <text x="102" y="288.882" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">10^20</text>
+    <text x="102" y="191.824" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">10^30</text>
+    <text x="120" y="500" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2</text>
+    <text x="340" y="500" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">10</text>
+    <text x="615" y="500" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">20</text>
+    <text x="890" y="500" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">30</text>
+    <text x="510" y="522" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">dimension d</text>
+    <text x="134" y="239.45" fill="#bf4520" font-size="8.5" font-family="'Geist', system-ui, sans-serif">4.4e26 checks: age of the Universe at 10^9 checks/s</text>
+    <text x="772" y="207.201" fill="#bf4520" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">d = 26</text>
+    <text x="150" y="315" fill="#2e5aa8" font-size="12" font-family="'Geist Mono', ui-monospace, monospace">11^d</text>
+  </g>
+</svg>

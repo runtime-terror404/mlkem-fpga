@@ -65,3 +65,8 @@ Run `git switch extras` to get these files.
 - [x] Flag-based KEM + AES-256-GCM demo
 - [ ] `verilog/` RTL
 - [ ] Host-FPGA transport (UART or USB); interface not decided yet
+
+## Authors
+
+- [Dibyendu Maity](https://github.com/runtime-terror404)
+- [Paridhi Bhardwaj](https://github.com/Paridhi-Bhardwaj)

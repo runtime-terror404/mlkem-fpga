@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+
+# Local study notes / scratch
+.claude/
+tmp/
+notes.md
+history.txt
+session.txt
+
+# Runtime state and generated outputs
+mlkem/demo_state/
+*_hex/
+toy_lwe/alice_*.json
+toy_lwe/ciphertext*.txt
+toy_lwe/brute.txt

@@ -1,0 +1,19 @@
+{
+ "parameter_set": "ML-KEM-512",
+ "count": 10,
+ "kind": "golden checkpoints from ML-KEM internal algorithms 16-18",
+ "files": [
+  "case_00.json",
+  "case_01.json",
+  "case_02.json",
+  "case_03.json",
+  "case_04.json",
+  "case_05.json",
+  "case_06.json",
+  "case_07.json",
+  "case_08.json",
+  "case_09.json",
+  "edge_zero_message.json",
+  "edge_implicit_reject.json"
+ ]
+}

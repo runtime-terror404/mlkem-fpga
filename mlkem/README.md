@@ -10,9 +10,6 @@ for ML-KEM-512 and ML-KEM-768.
 
 ![ML-KEM key establishment](assets/kem-flow.svg)
 
-*Redrawn from FIPS 203 section 3.1, Figure 1 (printed page 12, PDF page 21):
-https://doi.org/10.6028/NIST.FIPS.203.*
-
 ML-KEM is a key-encapsulation mechanism. Alice runs `KeyGen` and publishes the
 encapsulation key `ek`; Bob runs `Encaps(ek)` to get a shared secret `K` and a
 ciphertext `c`; Alice runs `Decaps(dk, c)` to recover the same secret `K'`.
@@ -113,3 +110,7 @@ Status:
 - [x] sampling (`sample.py`: SampleNTT, SamplePolyCBD)
 - [x] K-PKE (Algorithms 13-15, `kpke.py`)
 - [x] ML-KEM (Algorithms 16-21, `kem.py`), golden vectors, NIST KAT comparison
+
+## References
+
+- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard](https://doi.org/10.6028/NIST.FIPS.203) (NIST, August 2024). The KEM flow diagram follows section 3.1, Figure 1.

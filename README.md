@@ -66,6 +66,10 @@ Run `git switch extras` to get these files.
 - [ ] `verilog/` RTL
 - [ ] Host-FPGA transport (UART or USB); interface not decided yet
 
+## References
+
+- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard](https://doi.org/10.6028/NIST.FIPS.203) (NIST, August 2024)
+
 ## Authors
 
 - [Dibyendu Maity](https://github.com/runtime-terror404)

@@ -1,25 +1,36 @@
-# python/mlkem — FIPS 203 (ML-KEM) reference model
+# mlkem/
 
-A readable, spec-faithful golden model of ML-KEM (FIPS 203, August 2024):
-(1) check the math against the standard, (2) generate golden vectors for the
-Verilog implementation.
+Golden model of ML-KEM as specified in
+[FIPS 203](https://doi.org/10.6028/NIST.FIPS.203) (August 2024). It is used to
+check the arithmetic against the standard and to generate golden vectors for
+the Verilog implementation. The model matches the NIST ACVP known-answer tests
+for ML-KEM-512 and ML-KEM-768.
 
-Rules of this package:
+## How ML-KEM works
 
-- one FIPS 203 algorithm = one function with the same name; the standard's own
-  wording (with section / algorithm / page reference) is quoted in the docstring
-- plain Python lists of ints, explicit loops — no numpy; `hashlib` only
-- reference texts: `../../notes.md` (study notes), `../../tmp/fips203.txt`
-  (full pdftotext extraction of `NIST.FIPS.203.pdf`)
+![ML-KEM key establishment](assets/kem-flow.svg)
 
-Status:
+*Redrawn from FIPS 203 section 3.1, Figure 1 (printed page 12, PDF page 21):
+https://doi.org/10.6028/NIST.FIPS.203.*
 
-- [x] slice 1: `params.py`, `hashes.py`, `conv.py`, `ntt.py`, `selftest.py`
-- [x] slice 2: `sample.py` (SampleNTT, SamplePolyCBD)
-- [x] slice 3: `kpke.py` (Algorithms 13–15)
-- [x] slice 4: `kem.py` (Algorithms 16–21), `vectors.py`, NIST KAT compare
+ML-KEM is a key-encapsulation mechanism. Alice runs `KeyGen` and publishes the
+encapsulation key `ek`; Bob runs `Encaps(ek)` to get a shared secret `K` and a
+ciphertext `c`; Alice runs `Decaps(dk, c)` to recover the same secret `K'`.
+Encrypting a message with `K` is a separate step; `demo.py` uses AES-256-GCM
+for it.
 
-## FIPS 203 → code map
+## Package layout
+
+![Layers of the mlkem package](assets/module-map.svg)
+
+- Each FIPS 203 algorithm is one function with the same name. Its docstring
+  quotes the standard's section, algorithm, and page.
+- Polynomials are plain Python lists of integers and the loops are explicit.
+  The model imports only `hashlib` from the standard library; `demo.py` also
+  imports `cryptography`.
+- The diagrams in `assets/` are SVG files used in this README.
+
+## FIPS 203 to code map
 
 | FIPS 203 | section / algorithm | function |
 |---|---|---|
@@ -54,15 +65,25 @@ Status:
 | Golden vectors | — | `vectors.py`, `vectors/README.md` |
 | ζ / γ tables | Appendix A | `ntt.ZETAS` / `ntt.GAMMAS` |
 
-## Run
+## From model to RTL testbench
+
+![From reference model to RTL testbench](assets/pipeline.svg)
+
+`vectors.py` runs the deterministic internal algorithms with fixed seeds `d`,
+`z`, and `m`, and writes every intermediate value to a JSON case. `export.py`
+turns one case into `.hex` files for `$readmemh`. The JSON fields and `.hex`
+layouts are documented in [`vectors/README.md`](vectors/README.md).
+
+## Demo
+
+![ML-KEM and AES-256-GCM demo flow](assets/demo-flow.svg)
+
+`demo.py` runs the hybrid flow: ML-KEM gives both sides the same 32-byte key
+(`K` and `K'`), then AES-256-GCM encrypts a text message with a 12-byte nonce
+and a 16-byte tag. State is kept in `mlkem/demo_state/` between subcommands;
+`--state-dir DIR` changes the location.
 
 ```bash
-cd python
-python3 -m mlkem.selftest        # 20 checks incl. NIST ACVP KAT (512, 768)
-python3 -m mlkem.vectors         # golden vectors -> mlkem/vectors/golden/ML-KEM-512/
-python3 -m mlkem.export mlkem/vectors/golden/ML-KEM-512/case_00.json  # -> .hex for $readmemh
-
-# flag-based demo: one subcommand per step, state in mlkem/demo_state/
 python3 -m mlkem.demo keygen
 python3 -m mlkem.demo encaps
 python3 -m mlkem.demo encrypt "hello world"
@@ -75,3 +96,20 @@ python3 -m mlkem.demo reset        # clear demo_state/
 python3 -m mlkem.demo all          # run the whole chain
 # flags: --verbose, --state-dir DIR, --params ML-KEM-768 (at keygen/all)
 ```
+
+## Run
+
+From the repository root:
+
+```bash
+python3 -m mlkem.selftest        # 20 checks, including NIST ACVP KATs (512, 768)
+python3 -m mlkem.vectors         # ML-KEM-512 golden vectors
+python3 -m mlkem.export mlkem/vectors/golden/ML-KEM-512/case_00.json   # .hex files
+```
+
+Status:
+
+- [x] parameters, hashes, encoding, compression, NTT (`params.py`, `hashes.py`, `conv.py`, `ntt.py`)
+- [x] sampling (`sample.py`: SampleNTT, SamplePolyCBD)
+- [x] K-PKE (Algorithms 13-15, `kpke.py`)
+- [x] ML-KEM (Algorithms 16-21, `kem.py`), golden vectors, NIST KAT comparison

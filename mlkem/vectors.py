@@ -1,7 +1,7 @@
 """
 vectors.py -- golden test-vector generator for the FIPS 203 model.
 
-Run from the python/ directory:
+Run from the repository root:
 
     python3 -m mlkem.vectors                      # ML-KEM-512: 10 cases + 2 edge cases
     python3 -m mlkem.vectors --params ML-KEM-768

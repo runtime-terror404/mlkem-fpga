@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="960" height="600" viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="module-map-layers-title module-map-layers-desc" id="module-map-layers-root">
+  <title id="module-map-layers-title">The mlkem package layers</title>
+  <desc id="module-map-layers-desc">Layer stack of the mlkem package: Tools call ML-KEM, ML-KEM calls K-PKE, and K-PKE calls the primitive modules at the bottom.</desc>
+  <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #module-map-layers-root { --color-paper: #f5f5f5; --color-ink: #2d3142; --color-muted: #4f5d75;
+      --color-accent: #bf4520; --font-sans: 'Geist', system-ui, sans-serif; --font-serif: 'Instrument Serif', 'Noto Serif', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace; }
+      #module-map-layers-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #module-map-layers-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#module-map-layers-root .diagram-container { overflow-x: visible; }
+}</style>
+    <marker id="module-map-layers-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+    <marker id="module-map-layers-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+    <marker id="module-map-layers-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+    <filter id="module-map-layers-sketchy" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.5"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="#f5f5f5"/>
+  <text x="40" y="60" fill="#2d3142" font-size="28" font-family="'Instrument Serif', 'Noto Serif', serif" letter-spacing="-0.01em">Layers of the mlkem package</text>
+  <g><line x1="72" y1="128" x2="72" y2="416" stroke="#2d3142" stroke-width="1" stroke-opacity="0.30"/><polygon points="68,128 76,128 72,120" fill="#4f5d75"/></g>
+  <g filter="url(#module-map-layers-sketchy)">
+    <rect x="120" y="128" width="760" height="72" rx="0" fill="#ffffff" stroke="none" stroke-width="0.5"/>
+    <rect x="120" y="200" width="760" height="72" rx="0" fill="#ececec" stroke="none" stroke-width="0.5"/>
+    <rect x="120" y="272" width="760" height="72" rx="0" fill="#bf4520" stroke="none" stroke-width="0.5" fill-opacity="0.08"/>
+    <rect x="120" y="344" width="760" height="72" rx="0" fill="#ececec" stroke="none" stroke-width="0.5"/>
+    <line x1="120" y1="128" x2="880" y2="128" stroke="#2d3142" stroke-width="1" stroke-opacity="0.12"/>
+    <line x1="120" y1="200" x2="880" y2="200" stroke="#2d3142" stroke-width="1" stroke-opacity="0.12"/>
+    <line x1="120" y1="272" x2="880" y2="272" stroke="#2d3142" stroke-width="1" stroke-opacity="0.12"/>
+    <line x1="120" y1="344" x2="880" y2="344" stroke="#2d3142" stroke-width="1" stroke-opacity="0.12"/>
+    <line x1="120" y1="416" x2="880" y2="416" stroke="#2d3142" stroke-width="1" stroke-opacity="0.12"/>
+    <rect x="120" y="272" width="760" height="72" rx="0" fill="none" stroke="#bf4520" stroke-width="1"/>
+  </g>
+  <g>
+    <text x="144" y="168" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400" letter-spacing="0.14em">L4</text>
+    <text x="252" y="170" fill="#2d3142" font-size="16" font-family="'Geist', system-ui, sans-serif" font-weight="600">Tools</text>
+    <text x="856" y="168" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">selftest · vectors · export · demo</text>
+    <text x="144" y="240" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400" letter-spacing="0.14em">L3</text>
+    <text x="252" y="242" fill="#2d3142" font-size="16" font-family="'Geist', system-ui, sans-serif" font-weight="600">ML-KEM</text>
+    <text x="856" y="240" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">Alg 16-21 · input checks</text>
+    <text x="144" y="312" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.14em">L2</text>
+    <text x="252" y="314" fill="#2d3142" font-size="16" font-family="'Geist', system-ui, sans-serif" font-weight="600">K-PKE</text>
+    <text x="856" y="312" fill="#bf4520" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">Alg 13-15 · keygen, encrypt, decrypt</text>
+    <text x="144" y="384" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400" letter-spacing="0.14em">L1</text>
+    <text x="252" y="386" fill="#2d3142" font-size="16" font-family="'Geist', system-ui, sans-serif" font-weight="600">Primitives</text>
+    <text x="856" y="384" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">params · hashes · conv · ntt · sample</text>
+    <text x="72" y="112" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.16em">ABSTRACTION</text>
+    <text x="72" y="436" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.16em">BUILDING BLOCKS</text>
+    <text x="120" y="488" fill="#4f5d75" font-size="14" font-family="'Instrument Serif', 'Noto Serif', serif" font-style="italic">K-PKE is the arithmetic core; upper layers call the ones below.</text>
+  </g>
+</svg>

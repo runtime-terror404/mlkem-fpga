@@ -1,7 +1,7 @@
 """
 export.py -- turn a golden vector JSON into $readmemh-friendly .hex files.
 
-Usage (from python/):
+Usage (from the repository root):
 
     python3 -m mlkem.export mlkem/vectors/golden/ML-KEM-512/case_00.json
     python3 -m mlkem.export case.json --out DIR

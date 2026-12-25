@@ -1,7 +1,7 @@
 """
 selftest.py -- checks for the FIPS 203 model (slices 1-4: complete ML-KEM).
 
-Run from the python/ directory:
+Run from the repository root:
     python3 -m mlkem.selftest
 
 Checks:

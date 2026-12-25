@@ -1,7 +1,7 @@
 """
 demo.py -- flag-based ML-KEM demo: one subcommand per step (FIPS 203 + AES-GCM).
 
-Run from the python/ directory (venv with `cryptography` installed):
+Run from the repository root (venv with `cryptography` installed):
 
     python3 -m mlkem.demo keygen                  # Alice: ek, dk      (Alg 19->16->13)
     python3 -m mlkem.demo encaps                  # Bob:   K, c        (Alg 20->17->14)

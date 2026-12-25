@@ -15,7 +15,7 @@ mlkem/            FIPS 203 reference model (params, hashes, conv, ntt, sample, k
   selftest.py     20 checks, including the NIST ACVP KATs for ML-KEM-512 and ML-KEM-768
   export.py       golden JSON -> .hex files for $readmemh
   demo.py         flag-based ML-KEM + AES-256-GCM demo
-requirements.txt  third-party packages for the demo and extras
+requirements.txt  third-party packages beyond the standard library
 verilog/          planned RTL and testbench
 ```
 
@@ -26,7 +26,7 @@ vector format and `.hex` layouts.
 ## Setup
 
 Python 3.10 or newer. The model uses only the standard library. `demo.py`
-needs `cryptography`; the extras branch also uses `numpy` and `matplotlib`.
+needs `cryptography`; `requirements.txt` also includes `numpy` and `matplotlib`.
 
 ```bash
 uv venv .venv                 # fresh clone only
@@ -47,16 +47,6 @@ python3 -m mlkem.vectors                                               # ML-KEM-
 python3 -m mlkem.export mlkem/vectors/golden/ML-KEM-512/case_00.json   # .hex files
 python3 -m mlkem.demo all                                              # full demo chain
 ```
-
-## Branches
-
-- `main`: ML-KEM model, vectors, export, demo, and diagrams.
-- `extras`: teaching material, with a README in each folder:
-  - `toy_lwe/`: a q=17 toy LWE scheme for working the equations by hand.
-  - `lattice/`: matplotlib animations on lattice bases, LWE noise, dimension
-    growth, and rounding vs search.
-
-Run `git switch extras` to get these files.
 
 ## Status
 
